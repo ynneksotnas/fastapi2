@@ -11,10 +11,15 @@ from redis_db import get_cache, set_cache, delete_cache, CACHE_KEY_ALL_LIVROS, R
 from typing import List
 
 import datetime
+import json 
+from redis_db import get_cache, set_cache, delete_cache, CACHE_KEY_ALL_LIVROS, REDIS_ENABLED
 import models
 import schemas
 import security
 from database import engine, get_db
+
+# Imports para Caching com Redis
+from redis_db import get_cache, set_cache, delete_cache, CACHE_KEY_ALL_LIVROS, REDIS_ENABLED
 
 app = FastAPI(
     title="API da Biblioteca",
@@ -465,12 +470,5 @@ def create_categoria(
 def read_all_categorias(db: Session = Depends(get_db)):
     return db.query(models.Categoria).all()
 
-# main.py
-# ... imports existentes
-
-# NOVO: Imports para Caching com Redis
-import json 
-from redis_db import get_cache, set_cache, delete_cache, CACHE_KEY_ALL_LIVROS, REDIS_ENABLED
-# FIM NOVO
 
 app = FastAPI()
